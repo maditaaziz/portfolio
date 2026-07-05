@@ -6,6 +6,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 
 const navLinks = [
   { href: "/services", label: "Leistungen" },
+  { href: "/referenzen", label: "Referenzen" },
   { href: "/about-me", label: "Über mich" },
   { href: "/contact", label: "Kontakt" },
 ];

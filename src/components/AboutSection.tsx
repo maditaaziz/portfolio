@@ -132,15 +132,15 @@ export default function AboutSection() {
                 </h2>
                 <div className="mt-6 font-body text-text-dark leading-relaxed text-base lg:text-lg">
                   <p>
-                    Mindmess:{" "}
-                    <a
-                      href="https://buchshop.bod.de/behind-bloody-shadows-mind-mess-9783695101269"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    Was Autorinnen und Autoren über die Zusammenarbeit mit mir
+                    sagen, liest du in meinen{" "}
+                    <Link
+                      href="/referenzen"
                       className="text-primary underline underline-offset-2 hover:text-primary-light transition-colors duration-200"
                     >
-                      Behind Bloody Shadows
-                    </a>
+                      Referenzen
+                    </Link>
+                    .
                   </p>
                 </div>
               </div>

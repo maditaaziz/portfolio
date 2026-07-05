@@ -44,7 +44,7 @@ function ServiceCard({
       <div
         className={`absolute ${blobPosition} w-24 h-24 rounded-full bg-primary/10 blur-2xl pointer-events-none`}
       />
-      <h2 className="relative text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight">
+      <h2 className="relative text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight hyphens-auto [overflow-wrap:anywhere]">
         {title}
       </h2>
       <div className="relative mt-6 space-y-4 font-body text-text-dark leading-relaxed text-base lg:text-lg">
@@ -117,39 +117,48 @@ export default function ServicesSection() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           <ServiceCard id="lektorat" title="Lektorat" accent="top-right">
             <p>
-              Im Lektorat kommentiere ich das Manuskript und gebe inhaltliches
-              und stilistisches Feedback. Ich prüfe Struktur, Logik, Sprache und
-              Wirkung des Textes und mache sichtbar, wo etwas noch nicht ganz
-              rund ist.
+              Im Lektorat kommentiere ich das Manuskript, stelle Fragen und gebe
+              inhaltliches und stilistisches Feedback. Ich prüfe Struktur, Logik,
+              Sprache und Wirkung des Textes und mache sichtbar, wo etwas noch
+              nicht ganz rund ist.
             </p>
             <p>
-              Ein Charakter ändert plötzlich seine Augenfarbe, verhält sich
-              anders als zuvor oder die Timeline ist unstimmig? Genau solche
-              Unstimmigkeiten zu finden, ist mein Job.
+              Auch ein Teillektorat einzelner Kapitel ist möglich. Dabei erhältst
+              du konkretes Feedback, das du anschließend auf das gesamte
+              Manuskript übertragen kannst.
             </p>
             <p>
-              Ich arbeite vor allem mit belletristischen Texten im
-              Selfpublishing (z.B. Romance, Dark Romance, New Adult, Fantasy,
-              Krimi, Thriller).
+              Es gibt auch die Möglichkeit eines Probelektorats. Dabei schaue ich
+              mir ausgewählte Kapitel des Manuskripts an (etwa 10–20 Normseiten)
+              und gebe eine erste Einschätzung.
+            </p>
+            <p>
+              Genres: Belletristik (New Adult, Romance, Dark Romance, Krimi),
+              Kinderbücher, Sachbücher
             </p>
           </ServiceCard>
 
           <ServiceCard
-            id="probelektorat"
-            title="Probelektorat"
+            id="schreibbegleitung"
+            title="Schreibbegleitung"
             accent="top-left"
           >
             <p>
-              Im Probelektorat schaue ich mir ausgewählte Kapitel des Manuskripts
-              an (etwa 10–20 Normseiten) und gebe eine erste stilistische und
-              inhaltliche Einschätzung. Der Fokus liegt darauf, wie der Text
-              wirkt, ob Stil und Ton stimmig sind und ob das ankommt, was
-              erzählt werden will – immer mit Blick auf die Zielgruppe.
+              Manchmal braucht ein Buch nicht sofort ein klassisches Lektorat,
+              sondern erst einmal jemanden, der mitdenkt: Wo soll die Geschichte
+              hin? Warum fühlt sich der Plot gerade festgefahren an? Und wie lässt
+              sich aus vielen Ideen eine klare Struktur machen?
             </p>
             <p>
-              Ein Probelektorat eignet sich besonders für Einsteigerinnen und
-              Einsteiger sowie für Autorinnen und Autoren, die ihren ersten
-              Roman planen oder gerade mitten im Schreiben stecken.
+              Für die Schreibbegleitung braucht es kein fertiges Manuskript. Du
+              kannst mir während des Schreibens einzelne Kapitel schicken, zu
+              denen ich dir Feedback gebe. So gehen wir den Prozess gemeinsam
+              Schritt für Schritt.
+            </p>
+            <p>
+              Dabei unterstütze ich dich da, wo du mich brauchst (z.B. Plot,
+              Aufbau, Figuren, Logik). Umfang und Ablauf stimmen wir individuell
+              auf dein Buchprojekt ab.
             </p>
           </ServiceCard>
 
@@ -193,8 +202,8 @@ export default function ServicesSection() {
               description="Dein Manuskript ist (fast) fertig und soll inhaltlich und stilistisch geprüft werden."
             />
             <OrientationCard
-              title="Probelektorat"
-              description="Dein Text ist noch im Entstehen oder du wünschst dir eine erste Einschätzung."
+              title="Schreibbegleitung"
+              description="Dein Buch ist noch im Entstehen und du wünschst dir jemanden, der beim Plotten, Strukturieren und Schreiben mitdenkt."
             />
             <OrientationCard
               title="Korrektorat"
