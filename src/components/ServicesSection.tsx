@@ -44,7 +44,7 @@ function ServiceCard({
       <div
         className={`absolute ${blobPosition} w-24 h-24 rounded-full bg-primary/10 blur-2xl pointer-events-none`}
       />
-      <h2 className="relative text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight hyphens-auto [overflow-wrap:anywhere]">
+      <h2 className="relative text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight hyphens-manual [overflow-wrap:anywhere]">
         {title}
       </h2>
       <div className="relative mt-6 space-y-4 font-body text-text-dark leading-relaxed text-base lg:text-lg">
@@ -140,7 +140,7 @@ export default function ServicesSection() {
 
           <ServiceCard
             id="schreibbegleitung"
-            title="Schreibbegleitung"
+            title={"Schreib­begleitung"}
             accent="top-left"
           >
             <p>
