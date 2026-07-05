@@ -4,12 +4,12 @@
 
 :root {
   /* Primary accent - coral */
-  --color-primary: #D4654E;
-  --color-primary-light: #E8836E;
+  --color-primary: #E07058;
+  --color-primary-light: #C96545;
 
   /* Backgrounds */
-  --color-bg-warm: #F7F0E6;
-  --color-bg-white: #FFFFFF;
+  --color-bg-warm: #FAF6F0;
+  --color-bg-white: #F5EFE6;
 
   /* Text */
   --color-text-dark: #2D2D2D;
