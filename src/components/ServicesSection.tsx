@@ -133,8 +133,8 @@ export default function ServicesSection() {
               und gebe eine erste Einschätzung.
             </p>
             <p>
-              Genres: Belletristik (New Adult, Romance, Dark Romance, Krimi),
-              Kinderbücher, Sachbücher
+              Genres: Belletristik (z.B. New Adult, Romance, Dark Romance,
+              Krimi, Gegenwartsliteratur), Kinder- und Jugendbücher, Sachbücher
             </p>
           </ServiceCard>
 
