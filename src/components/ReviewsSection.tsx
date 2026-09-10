@@ -48,33 +48,62 @@ export default function ReviewsSection() {
           </p>
         </div>
 
-        {/* Reviews + photo — two balanced columns */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-          {/* Left column — Elisabeth + Christina */}
-          <div className="space-y-8 lg:space-y-10">
-            <ReviewCard
-              author="Elisabeth Wittauer – mindmess"
-              paragraphs={[
-                "Ich kann Madita als Lektorin und Korrektorin von Herzen weiterempfehlen. Sie hat mich bei meinem ersten Roman Behind Bloody Shadows begleitet und mit ihrem Lektorat und Korrektorat unglaublich unterstützt. Schon nach kurzer Zeit hatte sie meinen Schreibstil verstanden und ihr Feedback genau darauf abgestimmt. Sie hat mir viele wertvolle Tipps zur Satzstellung gegeben und ist dabei immer auf meine eigene Stimme als Autorin eingegangen, statt sie verändern zu wollen.",
-                "Besonders beeindruckt hat mich, wie tief sie in die Geschichte eingetaucht ist. Sie hat genau die richtigen Fragen gestellt, um Figuren, Szenen und Aussagen noch stärker herauszuarbeiten. Gleichzeitig hatte sie immer den Blick fürs große Ganze, ohne die kleinen Details aus den Augen zu verlieren. Selbst winzige Unstimmigkeiten in der Story oder Kontinuitätsfehler sind ihr aufgefallen.",
-                "Die Zusammenarbeit war von Anfang an sehr angenehm, vertrauensvoll und professionell. Ich habe mich jederzeit verstanden, ernst genommen und bestens begleitet gefühlt. Ihr Feedback war ehrlich, konstruktiv und immer mit dem Ziel, das Beste aus meinem Manuskript herauszuholen.",
-                "Dass ich sie inzwischen auch bei meinem zweiten Buchprojekt an meiner Seite habe, spricht für sich. Sie kennt die Zusammenhänge, denkt mit und bringt genau die Aufmerksamkeit und Sorgfalt mit, die ein Manuskript braucht. Ich würde sie jederzeit anderen Autor:innen empfehlen und freue mich auf die weitere Zusammenarbeit.",
-              ]}
-            />
+        {/*
+          Reviews + photo — two packed columns on desktop, one stack on mobile.
 
-            <ReviewCard
-              author="Christina-Maria Husada"
-              paragraphs={[
-                "Im Rahmen meiner wissenschaftlichen Publikationen zur jiddischen Literatur hat mich Madita als Lektorin und Korrektorin begleitet. In der Zusammenarbeit mit Madita schätze ich vor allem ihre Professionalität und Offenheit. Sie kennt die Anforderungen des Zielpublikums an den Text ebenso wie meinen aktuellen Standpunkt als Autorin im Schaffensprozess und es gelingt ihr stets taktvoll, an der richtigen Stelle konstruktive Lösungsvorschläge einzubringen. Dadurch ermöglicht sie eine inhaltliche und stilistische Weiterentwicklung des Textes, die auf einem offenen Austausch auf Augenhöhe beruht. Madita ist darüber hinaus äußerst gewissenhaft, zuverlässig und engagiert.",
-                "Ich bin sehr dankbar für die professionelle Zusammenarbeit und empfehle Madita jederzeit mit Freude weiter.",
-              ]}
-            />
+          The DOM groups the cards by DESKTOP column, so each column packs
+          normally at lg: cards butt up against each other with no empty rows.
+
+          Below lg, each column wrapper is `display: contents`, which drops it
+          out of the box tree so all six cards become direct children of the
+          single-column grid. That makes them siblings, so `order-*` can
+          interleave them into the mobile reading order:
+            Elisabeth → Denise → Magdalena → Emin → Christina → photo
+          At lg the wrappers are blocks again and `order` stops applying, so
+          the desktop and mobile orders can be changed independently.
+        */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+          {/* ── Left column — Elisabeth, Magdalena, Christina ── */}
+          <div className="contents lg:block lg:space-y-10">
+            {/* mobile 1st */}
+            <div className="order-1">
+              <ReviewCard
+                author="Elisabeth Wittauer – mindmess"
+                paragraphs={[
+                  "Ich kann Madita als Lektorin und Korrektorin von Herzen weiterempfehlen. Sie hat mich bei meinem ersten Roman Behind Bloody Shadows begleitet und mit ihrem Lektorat und Korrektorat unglaublich unterstützt. Schon nach kurzer Zeit hatte sie meinen Schreibstil verstanden und ihr Feedback genau darauf abgestimmt. Sie hat mir viele wertvolle Tipps zur Satzstellung gegeben und ist dabei immer auf meine eigene Stimme als Autorin eingegangen, statt sie verändern zu wollen.",
+                  "Besonders beeindruckt hat mich, wie tief sie in die Geschichte eingetaucht ist. Sie hat genau die richtigen Fragen gestellt, um Figuren, Szenen und Aussagen noch stärker herauszuarbeiten. Gleichzeitig hatte sie immer den Blick fürs große Ganze, ohne die kleinen Details aus den Augen zu verlieren. Selbst winzige Unstimmigkeiten in der Story oder Kontinuitätsfehler sind ihr aufgefallen.",
+                  "Die Zusammenarbeit war von Anfang an sehr angenehm, vertrauensvoll und professionell. Ich habe mich jederzeit verstanden, ernst genommen und bestens begleitet gefühlt. Ihr Feedback war ehrlich, konstruktiv und immer mit dem Ziel, das Beste aus meinem Manuskript herauszuholen.",
+                  "Dass ich sie inzwischen auch bei meinem zweiten Buchprojekt an meiner Seite habe, spricht für sich. Sie kennt die Zusammenhänge, denkt mit und bringt genau die Aufmerksamkeit und Sorgfalt mit, die ein Manuskript braucht. Ich würde sie jederzeit anderen Autor:innen empfehlen und freue mich auf die weitere Zusammenarbeit.",
+                ]}
+              />
+            </div>
+
+            {/* mobile 2nd */}
+            <div className="order-2">
+              <ReviewCard
+                author="Denise Denk"
+                paragraphs={[
+                  "Die Zusammenarbeit mit Madita war nicht nur professionell, sondern auch persönlich sehr angenehm. Ich hatte jederzeit das Gefühl, dass sie mein Manuskript, meinen Stil und meine Geschichte dahinter wirklich versteht. Ihre ehrlichen Rückmeldungen, ihr feines Gespür und ihr Blick fürs Detail haben meinen Text spürbar verbessert, ohne ihm seine eigene Stimme zu nehmen.",
+                ]}
+              />
+            </div>
+
+            {/* mobile 5th */}
+            <div className="order-5">
+              <ReviewCard
+                author="Christina-Maria Husada"
+                paragraphs={[
+                  "Im Rahmen meiner wissenschaftlichen Publikationen zur jiddischen Literatur hat mich Madita als Lektorin und Korrektorin begleitet. In der Zusammenarbeit mit Madita schätze ich vor allem ihre Professionalität und Offenheit. Sie kennt die Anforderungen des Zielpublikums an den Text ebenso wie meinen aktuellen Standpunkt als Autorin im Schaffensprozess und es gelingt ihr stets taktvoll, an der richtigen Stelle konstruktive Lösungsvorschläge einzubringen. Dadurch ermöglicht sie eine inhaltliche und stilistische Weiterentwicklung des Textes, die auf einem offenen Austausch auf Augenhöhe beruht. Madita ist darüber hinaus äußerst gewissenhaft, zuverlässig und engagiert.",
+                  "Ich bin sehr dankbar für die professionelle Zusammenarbeit und empfehle Madita jederzeit mit Freude weiter.",
+                ]}
+              />
+            </div>
           </div>
 
-          {/* Right column — photo + Emin */}
-          <div className="space-y-8 lg:space-y-10">
-            {/* Framed photo */}
-            <div className="flex justify-center">
+          {/* ── Right column — photo, Denise, Emin ── */}
+          <div className="contents lg:block lg:space-y-10">
+            {/* Framed photo — top right on desktop, last on mobile */}
+            <div className="flex justify-center order-6">
               <div className="relative m-5">
                 {/* Corner accent — L-shape at top-left */}
                 <div className="absolute -top-5 -left-5 w-4/5 h-4/5 border-t-[3px] border-l-[3px] border-primary pointer-events-none" />
@@ -94,14 +123,30 @@ export default function ReviewsSection() {
               </div>
             </div>
 
-            <ReviewCard
-              author="Emin Ch. Chasan"
-              paragraphs={[
-                "Die Zusammenarbeit mit Madita habe ich als durchweg positiv erlebt. Sie hat sehr professionell gearbeitet, war jederzeit zuverlässig und die Kommunikation war immer unkompliziert und angenehm. Ich habe mich während des gesamten Prozesses gut aufgehoben und bestens betreut gefühlt.",
-                "Besonders geschätzt habe ich die strukturierte Arbeitsweise, ihr Engagement und ihre freundliche Art. Aus diesem Grund habe ich mich auch entschieden, ihr die Lektorats- und Korrektoratsarbeit meiner beiden Bücher „Regentropfen“ und „Der Feind in meinem Gehirn“ anzuvertrauen. Das zeigt, wie sehr ich ihre Arbeit schätze und wie groß mein Vertrauen in ihre Kompetenz ist.",
-                "Ich würde jederzeit wieder mit Madita zusammenarbeiten und kann sie uneingeschränkt weiterempfehlen.",
-              ]}
-            />
+            {/* mobile 3rd */}
+            <div className="order-3">
+              <ReviewCard
+                author="Magdalena Laube"
+                paragraphs={[
+                  "Madita hat mich über mehrere Monate hinweg bei meinem Buchprojekt begleitet und dabei nicht nur fachlich, sondern auch menschlich einen ganz besonderen Unterschied gemacht. Ihre Arbeit ist hochprofessionell, unglaublich engagiert und voller Herzblut.",
+                  "Was ich an Madita besonders schätze: Sie liest einen Text nicht einfach nur Korrektur – sie fühlt sich in ihn hinein. Sie versteht die Worte, die Botschaft und die Emotion dahinter und hat dadurch immer genau die richtigen Impulse, Ideen und wertvollen Ratschläge zur Hand. Ihre Anmerkungen haben meinen Text an vielen Stellen noch klarer, stimmiger und stärker gemacht.",
+                  "Dabei ist die Zusammenarbeit mit ihr stets wertschätzend, zuverlässig und auf Augenhöhe. Man merkt einfach, dass sie liebt, was sie tut, und mit ganzem Herzen dabei ist.",
+                  "Ich kann Madita von Herzen jedem empfehlen, der sein Buchprojekt in professionelle und zugleich einfühlsame Hände geben möchte. Eine absolute Empfehlung!",
+                ]}
+              />
+            </div>
+
+            {/* mobile 4th */}
+            <div className="order-4">
+              <ReviewCard
+                author="Emin Ch. Chasan"
+                paragraphs={[
+                  "Die Zusammenarbeit mit Madita habe ich als durchweg positiv erlebt. Sie hat sehr professionell gearbeitet, war jederzeit zuverlässig und die Kommunikation war immer unkompliziert und angenehm. Ich habe mich während des gesamten Prozesses gut aufgehoben und bestens betreut gefühlt.",
+                  "Besonders geschätzt habe ich die strukturierte Arbeitsweise, ihr Engagement und ihre freundliche Art. Aus diesem Grund habe ich mich auch entschieden, ihr die Lektorats- und Korrektoratsarbeit meiner beiden Bücher „Regentropfen“ und „Der Feind in meinem Gehirn“ anzuvertrauen. Das zeigt, wie sehr ich ihre Arbeit schätze und wie groß mein Vertrauen in ihre Kompetenz ist.",
+                  "Ich würde jederzeit wieder mit Madita zusammenarbeiten und kann sie uneingeschränkt weiterempfehlen.",
+                ]}
+              />
+            </div>
           </div>
         </div>
 

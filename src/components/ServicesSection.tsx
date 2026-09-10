@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const tocItems = [
@@ -220,7 +221,7 @@ export default function ServicesSection() {
       {/* ── Preise ── */}
       <div
         id="preise"
-        className="scroll-mt-24 max-w-7xl mx-auto px-6 lg:px-8 pt-8 pb-16 lg:pt-12 lg:pb-24"
+        className="scroll-mt-24 max-w-7xl mx-auto px-6 lg:px-8 pt-8 pb-12 lg:pt-12 lg:pb-16"
       >
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight">
           Preise für Lektorat und Korrektorat
@@ -240,6 +241,46 @@ export default function ServicesSection() {
         <p className="mt-4 font-body text-text-dark leading-relaxed text-base lg:text-lg">
           Du möchtest ein unverbindliches Angebot erhalten? Schreib mir gern.
         </p>
+        <CtaLink>Kontakt</CtaLink>
+      </div>
+
+      {/* ── Kooperation ── */}
+      <div
+        id="kooperation"
+        className="scroll-mt-24 max-w-7xl mx-auto px-6 lg:px-8 pt-8 pb-16 lg:pt-12 lg:pb-24"
+      >
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-primary leading-tight">
+          Kooperation
+        </h2>
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10 max-w-4xl">
+          {/* Partner logo — filename is capital-L "Logo.png"; the deploy
+              target is case-sensitive, so this must match exactly. */}
+          <Image
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/Logo.png`}
+            alt="Sapphire Club by Saphira White"
+            width={500}
+            height={500}
+            className="shrink-0 w-40 lg:w-48 h-auto"
+          />
+
+          <div className="font-body text-text-dark leading-relaxed text-base lg:text-lg">
+            <p>
+              Ich arbeite unter anderem mit dem{" "}
+              <a
+                href="https://www.sapphireclub.de"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2 hover:text-primary-light transition-colors duration-200"
+              >
+                Sapphire Club
+              </a>{" "}
+              zusammen. Meine Kundinnen und Kunden erhalten 10% Rabatt auf
+              &bdquo;The Author&rsquo;s Glow&ldquo; von Saphira &ndash; das
+              3-Monats-Programm für eine starke Präsenz und planbarere
+              Buchverkäufe. Für mehr Infos, schreib mir gerne!
+            </p>
+          </div>
+        </div>
         <CtaLink>Kontakt</CtaLink>
       </div>
     </section>
