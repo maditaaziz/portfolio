@@ -27,16 +27,6 @@ export default function ContactPage() {
                   madita.lektorat@gmail.com
                 </p>
               </div>
-
-              {/* Phone */}
-              <div>
-                <h2 className="text-xl font-heading text-primary mb-3">
-                  Telefon
-                </h2>
-                <p className="font-body text-text-dark text-base leading-relaxed">
-                  +43 (0) 664 50 555 61
-                </p>
-              </div>
             </div>
           </div>
 

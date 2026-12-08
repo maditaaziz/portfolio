@@ -19,8 +19,6 @@ export default function ImpressumPage() {
 
           <div>
             <p>
-              Telefon: +43 (0) 664 50 555 61
-              <br />
               E-Mail: madita.lektorat@gmail.com
             </p>
           </div>
